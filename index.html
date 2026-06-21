@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Paws - Premium Pet Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '🐾';
+            position: absolute;
+            font-size: 10rem;
+            opacity: 0.1;
+            top: -2rem;
+            right: -2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: slideInUp 0.8s ease-out;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            background: white;
+            color: #FF6B9D;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Products Section */
+        #products {
+            background: #f9f9f9;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.3);
+        }
+
+        .product-image {
+            height: 250px;
+            background: linear-gradient(135deg, #E0F7FF 0%, #FFF0E0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            transition: transform 0.3s;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-desc {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: #FF6B9D;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .product-button {
+            background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .product-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* About Section */
+        #about {
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: #FF6B9D;
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            font-size: 8rem;
+            text-align: center;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .feature {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            min-width: 50px;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-text h4 {
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-text p {
+            color: #999;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                order: -1;
+            }
+        }
+
+        /* Testimonials Section */
+        #testimonials {
+            background: linear-gradient(135deg, #FFF5E6 0%, #FFE5F0 100%);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stars {
+            color: #FFC75F;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .author-info h4 {
+            color: #333;
+            margin: 0;
+        }
+
+        .author-info p {
+            color: #999;
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: white;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            min-width: 60px;
+        }
+
+        .contact-details h4 {
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-details p {
+            color: #666;
+            margin: 0;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.8rem;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #FF6B9D;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-button {
+            background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 107, 157, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Newsletter Section */
+        #newsletter {
+            background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .newsletter-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .newsletter-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .newsletter-input-group input {
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .newsletter-btn {
+            background: white;
+            color: #FF6B9D;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .newsletter-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .status-message {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+
+        .status-message.success {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            display: block;
+        }
+
+        .status-message.error {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            display: block;
+        }
+
+        /* Update Email Section */
+        #update-email {
+            background: #f9f9f9;
+            padding: 3rem 2rem;
+        }
+
+        .update-email-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .update-email-container h3 {
+            text-align: center;
+            color: #FF6B9D;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* Animations */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🐾 Happy Paws</div>
+            <ul class="nav-links">
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Everything Your Pet Will Love</h1>
+        <p>Premium pet products for your beloved companions. Quality, care, and love in every product.</p>
+        <a href="#products" class="cta-button">Shop Pet Essentials</a>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title">Our Premium Products</h2>
+            <p class="section-subtitle">Handpicked products for your pet's happiness and health</p>
+            
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1746483966755-273b467b24fa?auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center;"></div>
+                    <div class="product-info">
+                        <div class="product-name">Premium Dog Food</div>
+                        <div class="product-desc">Nutritious, delicious, and vet-approved formula</div>
+                        <div class="product-price">$34.99</div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1745252798506-29500efc5b39?auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center;"></div>
+                    <div class="product-info">
+                        <div class="product-name">Gourmet Cat Food</div>
+                        <div class="product-desc">High-protein blend for active felines</div>
+                        <div class="product-price">$28.99</div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1676193866128-03a926df76ef?auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center;"></div>
+                    <div class="product-info">
+                        <div class="product-name">Interactive Toy Set</div>
+                        <div class="product-desc">Keeps pets engaged and entertained for hours</div>
+                        <div class="product-price">$24.99</div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">🛏️</div>
+                    <div class="product-info">
+                        <div class="product-name">Luxury Pet Bed</div>
+                        <div class="product-desc">Orthopedic comfort for restful sleep</div>
+                        <div class="product-price">$89.99</div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">🧴</div>
+                    <div class="product-info">
+                        <div class="product-name">Natural Pet Shampoo</div>
+                        <div class="product-desc">Gentle formula with organic ingredients</div>
+                        <div class="product-price">$19.99</div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1676193866128-03a926df76ef?auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center;"></div>
+                    <div class="product-info">
+                        <div class="product-name">Smart Pet Collar</div>
+                        <div class="product-desc">GPS tracking and health monitoring</div>
+                        <div class="product-price">$79.99</div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Happy Paws</h2>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Why Choose Happy Paws?</h3>
+                    <p>At Happy Paws, we believe every pet deserves the very best. Our mission is to provide premium, high-quality products that keep your pets happy, healthy, and comfortable.</p>
+                    <p>With over 15 years of experience in the pet industry, we've curated the finest selection of products from trusted brands worldwide.</p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <div class="feature-icon">✅</div>
+                            <div class="feature-text">
+                                <h4>100% Satisfaction Guarantee</h4>
+                                <p>Love it or your money back</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">🚚</div>
+                            <div class="feature-text">
+                                <h4>Fast Free Shipping</h4>
+                                <p>On orders over $50</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">🏥</div>
+                            <div class="feature-text">
+                                <h4>Vet Approved</h4>
+                                <p>All products vetted by professionals</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">💚</div>
+                            <div class="feature-text">
+                                <h4>Eco-Friendly Packaging</h4>
+                                <p>Sustainable and recyclable</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">🐾</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Pet Parents Say</h2>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-text">"Happy Paws has completely transformed my dog's health. The premium food and toys are absolutely amazing!"</div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SJ</div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Dog Owner</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-text">"My cat loves the toys and the customer service is outstanding. Highly recommend Happy Paws!"</div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MC</div>
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>Cat Lover</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-text">"Fast shipping, quality products, and genuine care about pet wellness. This is my go-to pet shop!"</div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ER</div>
+                        <div class="author-info">
+                            <h4>Emily Rodriguez</h4>
+                            <p>Pet Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h4>Visit Us</h4>
+                            <p>123 Pet Lane, Pet City, PC 12345</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <h4>Call Us</h4>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-details">
+                            <h4>Email Us</h4>
+                            <p>hello@happypaws.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕐</div>
+                        <div class="contact-details">
+                            <h4>Hours</h4>
+                            <p>Mon-Sun: 9AM - 9PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" onsubmit="handleContactSubmit(event)">
+                    <div class="form-group">
+                        <label for="contact-name">Your Name</label>
+                        <input type="text" id="contact-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Your Email</label>
+                        <input type="email" id="contact-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Send Message</button>
+                    <div id="contact-status" class="status-message"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Update Email Section -->
+    <section id="update-email">
+        <div class="container">
+            <div class="update-email-container">
+                <h3>Update Your Email</h3>
+                <form onsubmit="handleUpdateEmail(event)">
+                    <div class="form-group">
+                        <label for="old-email">Current Email</label>
+                        <input type="email" id="old-email" name="old-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-email">New Email</label>
+                        <input type="email" id="new-email" name="new-email" required>
+                    </div>
+                    <button type="submit" class="submit-button" style="width: 100%;">Update Email</button>
+                    <div id="update-status" class="status-message"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section id="newsletter">
+        <div class="newsletter-content">
+            <h2>Join Our Happy Paws Family</h2>
+            <p>Subscribe to receive exclusive deals, pet care tips, and new product launches.</p>
+            
+            <form class="newsletter-form" onsubmit="handleNewsletterSignup(event)">
+                <div class="newsletter-input-group">
+                    <input type="text" id="news-name" placeholder="Your Name" required>
+                    <input type="email" id="news-email" placeholder="Your Email" required>
+                </div>
+                <button type="submit" class="newsletter-btn">Subscribe Now</button>
+                <div id="newsletter-status" class="status-message"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Happy Paws. All rights reserved. Made with 💚 for pet lovers everywhere.</p>
+    </footer>
+
+    <script>
+        const siteId = new URLSearchParams(window.location.search).get('id') || 'happy-paws-shop';
+
+        // Newsletter Signup
+        async function handleNewsletterSignup(e) {
+            e.preventDefault();
+            const name = document.getElementById('news-name').value.trim();
+            const email = document.getElementById('news-email').value.trim();
+            const statusDiv = document.getElementById('newsletter-status');
+
+            if (!name || !email) {
+                statusDiv.textContent = 'Please fill in all fields';
+                statusDiv.className = 'status-message error';
+                return;
+            }
+
+            const result = await registerUser(email, name);
+            statusDiv.textContent = result;
+            statusDiv.className = `status-message ${result.includes('successfully') ? 'success' : 'error'}`;
+
+            if (result.includes('successfully')) {
+                document.getElementById('news-name').value = '';
+                document.getElementById('news-email').value = '';
+            }
+        }
+
+        // Update Email
+        async function handleUpdateEmail(e) {
+            e.preventDefault();
+            const oldEmail = document.getElementById('old-email').value.trim();
+            const newEmail = document.getElementById('new-email').value.trim();
+            const statusDiv = document.getElementById('update-status');
+
+            if (!oldEmail || !newEmail) {
+                statusDiv.textContent = 'Please fill in all fields';
+                statusDiv.className = 'status-message error';
+                return;
+            }
+
+            const result = await updateUserEmail(oldEmail, newEmail);
+            statusDiv.textContent = result;
+            statusDiv.className = `status-message ${result.includes('successfully') ? 'success' : 'error'}`;
+
+            if (result.includes('successfully')) {
+                document.getElementById('old-email').value = '';
+                document.getElementById('new-email').value = '';
+            }
+        }
+
+        // Contact Form
+        async function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value.trim();
+            const email = document.getElementById('contact-email').value.trim();
+            const message = document.getElementById('contact-message').value.trim();
+            const statusDiv = document.getElementById('contact-status');
+
+            if (!name || !email || !message) {
+                statusDiv.textContent = 'Please fill in all fields';
+                statusDiv.className = 'status-message error';
+                return;
+            }
+
+            try {
+                const res = await fetch('https://techtravelthink.app.n8n.cloud/webhook/user-register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'contact',
+                        email,
+                        name,
+                        message,
+                        websiteId: siteId,
+                        source: window.location.href
+                    })
+                });
+                const data = await res.json();
+                const success = data.success || res.ok;
+                statusDiv.textContent = success ? 'Message sent successfully!' : (data.message || 'Failed to send');
+                statusDiv.className = `status-message ${success ? 'success' : 'error'}`;
+
+                if (success) {
+                    document.getElementById('contact-name').value = '';
+                    document.getElementById('contact-email').value = '';
+                    document.getElementById('contact-message').value = '';
+                }
+            } catch (e) {
+                statusDiv.textContent = 'Network error. Please try again.';
+                statusDiv.className = 'status-message error';
+            }
+        }
+
+        // Register User
+        async function registerUser(email, name) {
+            try {
+                const res = await fetch('https://techtravelthink.app.n8n.cloud/webhook/user-register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'register',
+                        email,
+                        name,
+                        websiteId: siteId,
+                        source: window.location.href
+                    })
+                });
+                const data = await res.json();
+                return data.success ? 'Registered successfully!' : (data.message || 'Registration failed');
+            } catch (e) {
+                return 'Network error. Please try again.';
+            }
+        }
+
+        // Update User Email
+        async function updateUserEmail(oldEmail, newEmail) {
+            try {
+                const res = await fetch('https://techtravelthink.app.n8n.cloud/webhook/user-register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'update',
+                        oldEmail,
+                        newEmail,
+                        websiteId: siteId
+                    })
+                });
+                const data = await res.json();
+                return data.success ? 'Email updated successfully!' : (data.message || 'Update failed');
+            } catch (e) {
+                return 'Network error. Please try again.';
+            }
+        }
+
+        // Product card click animation
+        document.querySelectorAll('.product-button').forEach(button => {
+            button.addEventListener('click', function() {
+                this.textContent = 'Added! ✓';
+                setTimeout(() => {
+                    this.textContent = 'Add to Cart';
+                }, 2000);
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
